@@ -155,10 +155,7 @@ public class EmployeeOperations {
 	
 	public int  insertVisualRecord(String name,byte[] _image)
 	{
-		Transaction transaction=null;
-		
-		
-	
+		Transaction transaction=null;	
 	
 		
 		try(Session session=HibernateUtil.openFactory().openSession()) 
