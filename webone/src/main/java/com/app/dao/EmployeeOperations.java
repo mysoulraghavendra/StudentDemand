@@ -1,15 +1,18 @@
 package com.app.dao;
 
+import java.sql.Blob;
 import java.util.List;
 
 import javax.swing.JOptionPane;
 
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.engine.jdbc.proxy.BlobProxy;
 import org.hibernate.query.Query;
 
 import com.app.entity.Account;
 import com.app.entity.Employee;
+import com.app.entity.VisualRecord;
 import com.app.util.HibernateUtil;
 
 public class EmployeeOperations {
@@ -149,6 +152,52 @@ public class EmployeeOperations {
 		
 		}
 	
+	
+	public int  insertVisualRecord(String name,byte[] _image)
+	{
+		Transaction transaction=null;
+		
+		
+	
+	
+		
+		try(Session session=HibernateUtil.openFactory().openSession()) 
+		{
+			transaction=session.beginTransaction();
+			
+			
+			Blob _image_in_blob=BlobProxy.generateProxy(_image);
+			
+			VisualRecord visualRecord=new VisualRecord();
+			
+			
+			visualRecord.setName(name);
+			visualRecord.setImage(_image_in_blob);
+			session.persist(visualRecord);
+			
+			
+			transaction.commit();
+			
+			return 1;
+			
+		} catch (Exception e) {
+			// TODO: handle exception
+			
+			if(transaction!=null)
+				{
+				
+					transaction.rollback();
+					return 0;
+				}
+		}
+	
+		
+	
+	
+	
+		return 0;
+	
+	}
 	
 	
 

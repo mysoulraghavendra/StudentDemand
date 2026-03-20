@@ -18,5 +18,7 @@
         
         <mapping class="com.app.entity.Employee"/>
         <mapping class="com.app.entity.Account"/>
+        
+        <mapping class="com.app.entity.VisualRecord"/>
     </session-factory>
 </hibernate-configuration>
